@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lordnine Boss Timers</title>
+    
+    <!-- SEO -->
+    <meta name="description" content="รายชื่อบอสและเวลาเกิดล่าสุดสำหรับเกม Lordnine ค้นหาและติดตามเวลาบอสได้อย่างแม่นยำ">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <h1>Lordnine Boss Timer</h1>
+            <p class="subtitle">เช็คเวลาเกิดบอสแบบเรียลไทม์</p>
+        </header>
+
+        <main>
+            <div id="loading" class="loading-container">
+                <div class="spinner"></div>
+                <p>กำลังโหลดข้อมูล...</p>
+            </div>
+            
+            <div id="error-message" class="error-container hidden">
+                <p>ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้ง</p>
+            </div>
+
+            <div id="boss-grid" class="boss-grid">
+                <!-- Boss cards will be injected here -->
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>ข้อมูลจาก <a href="https://docs.google.com/spreadsheets/d/1UjWeQHirs_nP0IuJLXIaUKII86D504ZTTE3s8STm5VY/edit?gid=363181392#gid=363181392" target="_blank">Google Sheets Community</a></p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

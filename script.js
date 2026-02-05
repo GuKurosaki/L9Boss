@@ -1,12 +1,343 @@
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1UjWeQHirs_nP0IuJLXIaUKII86D504ZTTE3s8STm5VY/export?format=csv&gid=363181392';
+// Discord Notification State
+//let discordWebhookUrl = 'https://discord.com/api/webhooks/1465348216445861909/EuXZG5qBgOKEXBEzpXBjV_Imjvhw8ZUb9q_dH8DqHCIRjWG_jH5skGsCYg9bWNODkpGd' || '';
+//if(discordWebhookUrl = 'https://discord.com/api/webhooks/1465348216445861909/EuXZG5qBgOKEXBEzpXBjV_Imjvhw8ZUb9q_dH8DqHCIRjWG_jH5skGsCYg9bWNODkpGd' || ''){
+// Translations
+const translations = {
+    th: {
+        title: "Lordnine Boss Timer",
+        subtitle: "เช็คเวลาเกิดบอสแบบเรียลไทม์",
+        loading: "กำลังโหลดข้อมูล...",
+        error: "ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้ง",
+        settings_title: "ตั้งค่าการแจ้งเตือน",
+        settings_desc: "แจ้งเตือนเมื่อบอสเหลือเวลา 10, 5 นาที และ 1 นาที",
+        save_btn: "บันทึก",
+        test_btn: "ทดสอบ",
+        footer_credit: "ข้อมูลจาก",
+        status_past: "สถานะ",
+        status_future: "จะเกิดในอีก",
+        spawned: "เกิดแล้ว",
+        hours: "ชม.",
+        minutes: "นาที",
+        spawn_time: "เวลาเกิด",
+        local_time: " (เวลาเครื่อง)",
+        error_detail: "Error: ",
+        error_file: "⚠️ การเปิดไฟล์ HTML โดยตรง (file://) อาจทำให้โหลดข้อมูลไม่ได้เนื่องจากนโยบายความปลอดภัย<br>กรุณารันผ่าน Local Server หรืออัปโหลดขึ้น Hosting",
+        alert_invalid_url: "กรุณาใส่ Discord Webhook URL ที่ถูกต้อง",
+        alert_saved: "บันทึกการตั้งค่าเรียบร้อย",
+        alert_test_empty: "กรุณาใส่ URL ก่อนทดสอบ",
+        alert_sending: "กำลังส่ง...",
+        alert_test_success: "ส่งข้อความทดสอบสำเร็จ! กรุณาเช็ค Discord",
+        alert_test_fail: "ส่งข้อความไม่สำเร็จ อาจเกิดจากปัญหา CORS หรือ URL ไม่ถูกต้อง",
+        discord_test_msg: "🔔 ทดสอบการแจ้งเตือนจาก Lordnine Timer",
+        discord_alert_10m: "⚠️ **{boss}** (Lv.{level}) จะเกิดเวลา **{time}** เหลือเวลาอีก **10** นาที! @everyone",
+        discord_alert_5m: "⚠️ **{boss}** (Lv.{level}) จะเกิดเวลา **{time}** เหลือเวลาอีก **5** นาที! @everyone",
+        discord_alert_1m: "🚨 **{boss}** (Lv.{level}) จะเกิดเวลา **{time}** เหลือเวลาอีก **1** นาที! เตรียมตัวให้พร้อม! @everyone"
+    },
+    en: {
+        title: "Lordnine Boss Timer",
+        subtitle: "Real-time Boss Spawn Timer",
+        loading: "Loading data...",
+        error: "Unable to load data. Please try again.",
+        settings_title: "Notification Settings",
+        settings_desc: "Notify when boss has 10, 5, and 1 minutes left",
+        save_btn: "Save",
+        test_btn: "Test",
+        footer_credit: "Data from",
+        status_past: "Status",
+        status_future: "Spawns in",
+        spawned: "Spawned",
+        hours: "hr",
+        minutes: "min",
+        spawn_time: "Spawn Time",
+        local_time: " (Local Time)",
+        error_detail: "Error: ",
+        error_file: "⚠️ Opening HTML directly (file://) may block data loading due to security policies.<br>Please run via Local Server or upload to Hosting.",
+        alert_invalid_url: "Please enter a valid Discord Webhook URL",
+        alert_saved: "Settings saved",
+        alert_test_empty: "Please enter URL before testing",
+        alert_sending: "Sending...",
+        alert_test_success: "Test message sent! Please check Discord",
+        alert_test_fail: "Failed to send. May be CORS issue or invalid URL",
+        discord_test_msg: "🔔 Test notification from Lordnine Timer",
+        discord_alert_10m: "⚠️ **{boss}** (Lv.{level}) spawns at **{time}** - **10** minutes left! @everyone",
+        discord_alert_5m: "⚠️ **{boss}** (Lv.{level}) spawns at **{time}** - **5** minutes left! @everyone",
+        discord_alert_1m: "🚨 **{boss}** (Lv.{level}) spawns at **{time}** - **1** minute left! Get ready! @everyone"
+    },
+    ph: {
+        title: "Lordnine Boss Timer",
+        subtitle: "Real-time Boss Spawn Timer",
+        loading: "Naglo-load ng data...",
+        error: "Hindi ma-load ang data. Subukang muli.",
+        settings_title: "Mga Setting ng Abiso",
+        settings_desc: "Abisuhan kapag 10, 5, at 1 minuto na lang ang natitira",
+        save_btn: "I-save",
+        test_btn: "Subukan",
+        footer_credit: "Data mula sa",
+        status_past: "Katayuan",
+        status_future: "Lilitaw sa",
+        spawned: "Lumitaw na",
+        hours: "oras",
+        minutes: "min",
+        spawn_time: "Oras ng Paglitaw",
+        local_time: " (Lokal na Oras)",
+        error_detail: "Error: ",
+        error_file: "⚠️ Ang pagbubukas ng HTML nang direkta (file://) ay maaaring humarang sa pag-load ng data.<br>Pakitakbo sa Local Server o i-upload sa Hosting.",
+        alert_invalid_url: "Maglagay ng wastong Discord Webhook URL",
+        alert_saved: "Nai-save na ang mga setting",
+        alert_test_empty: "Maglagay ng URL bago subukan",
+        alert_sending: "Ipinapadala...",
+        alert_test_success: "Naipadala ang mensahe! Pakitingnan ang Discord",
+        alert_test_fail: "Nabigong ipadala. Maaaring isyu sa CORS o maling URL",
+        discord_test_msg: "🔔 Pagsubok na abiso mula sa Lordnine Timer",
+        discord_alert_10m: "⚠️ **{boss}** (Lv.{level}) lilitaw sa **{time}** - **10** minuto na lang! @everyone",
+        discord_alert_5m: "⚠️ **{boss}** (Lv.{level}) lilitaw sa **{time}** - **5** minuto na lang! @everyone",
+        discord_alert_1m: "🚨 **{boss}** (Lv.{level}) lilitaw sa **{time}** - **1** minuto na lang! Humanda! @everyone"
+    },
+    id: {
+        title: "Lordnine Boss Timer",
+        subtitle: "Pengatur Waktu Boss Real-time",
+        loading: "Memuat data...",
+        error: "Tidak dapat memuat data. Silakan coba lagi.",
+        settings_title: "Pengaturan Notifikasi",
+        settings_desc: "Beri tahu saat boss tersisa 10, 5, dan 1 menit",
+        save_btn: "Simpan",
+        test_btn: "Uji",
+        footer_credit: "Data dari",
+        status_past: "Status",
+        status_future: "Muncul dalam",
+        spawned: "Telah Muncul",
+        hours: "jam",
+        minutes: "mnt",
+        spawn_time: "Waktu Muncul",
+        local_time: " (Waktu Lokal)",
+        error_detail: "Error: ",
+        error_file: "⚠️ Membuka HTML secara langsung (file://) dapat memblokir pemuatan data karena kebijakan keamanan.<br>Silakan jalankan via Local Server atau unggah ke Hosting.",
+        alert_invalid_url: "Masukkan URL Webhook Discord yang valid",
+        alert_saved: "Pengaturan disimpan",
+        alert_test_empty: "Masukkan URL sebelum menguji",
+        alert_sending: "Mengirim...",
+        alert_test_success: "Pesan uji terkirim! Silakan periksa Discord",
+        alert_test_fail: "Gagal mengirim. Mungkin masalah CORS atau URL tidak valid",
+        discord_test_msg: "🔔 Notifikasi uji dari Lordnine Timer",
+        discord_alert_10m: "⚠️ **{boss}** (Lv.{level}) muncul jam **{time}** - sisa **10** menit! @everyone",
+        discord_alert_5m: "⚠️ **{boss}** (Lv.{level}) muncul jam **{time}** - sisa **5** menit! @everyone",
+        discord_alert_1m: "🚨 **{boss}** (Lv.{level}) muncul jam **{time}** - sisa **1** menit! Bersiaplah! @everyone"
+    }
+};
+
+let currentLang = localStorage.getItem('lordnine_lang') || 'th';
+let discordWebhookUrl = localStorage.getItem('lordnine_discord_webhook') || '';
+
+function t(key) {
+    return translations[currentLang][key] || translations['th'][key] || key;
+}
+
+function updateLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('lordnine_lang', lang);
+
+    // Update static text
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+    });
+
+    // Update dynamic content (boss grid)
+    // We can rely on next render loop, but strictly we should probably re-render immediate.
+    // However, the main loop runs every second.
+    // Let's force a re-render of dynamic texts if needed.
+    // The easiest way is to re-render the grid.
+    const gridEl = document.getElementById('boss-grid');
+    if (gridEl.children.length > 0) {
+        // Trigger a re-render/update text in next loop, or forcing it now?
+        // Since we have 'bosses' variable inside 'fetchBossData' scope... we can't easily access it here globally.
+        // We can reload the page or just wait for the next second?
+        // But some static labels in cards won't update automatically unless we update them.
+        // Let's just reload the page for simplicity? No, that's bad UX.
+        // We can expose 'bosses' data globally or just trigger a refresh.
+        // Actually, let's make 'bosses' global or accessible.
+    }
+}
+//}
+//let discordWebhookUrl = localStorage.getItem('lordnine_discord_webhook') || ''; // This line is now redundant and removed.
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Init Language
+    const langSelect = document.getElementById('lang-select');
+    if (langSelect) {
+        langSelect.value = currentLang;
+        langSelect.addEventListener('change', (e) => {
+            updateLanguage(e.target.value);
+            // Reload data to refresh names/UI if needed (though we only have TH/EN names in data currently)
+            // But we can trigger a re-render if we had the bosses data. 
+            // For now, next tick will update times, but static text in cards needs update.
+            // Force reload to be safe and simple
+            location.reload();
+        });
+    }
+    updateLanguage(currentLang);
+
     fetchBossData();
     // Refresh data every 5 minutes to stay in sync
     setInterval(fetchBossData, 5 * 60 * 1000);
+
+    // Initialize Settings UI
+    initSettingsUI();
 });
 
+function initSettingsUI() {
+    const modal = document.getElementById('settings-modal');
+    const openBtn = document.getElementById('open-settings');
+    const closeBtn = document.getElementById('close-settings');
+    const saveBtn = document.getElementById('save-settings');
+    const testBtn = document.getElementById('test-webhook');
+    const input = document.getElementById('discord-webhook');
+
+    // Load saved value
+    if (discordWebhookUrl) {
+        input.value = discordWebhookUrl;
+        //input.value ='https://discord.com/api/webhooks/1465348216445861909/EuXZG5qBgOKEXBEzpXBjV_Imjvhw8ZUb9q_dH8DqHCIRjWG_jH5skGsCYg9bWNODkpGd';
+    }
+
+    // Event Listeners
+    openBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        input.value = discordWebhookUrl; // Refresh in case changed elsewhere
+        //input.value ='https://discord.com/api/webhooks/1465348216445861909/EuXZG5qBgOKEXBEzpXBjV_Imjvhw8ZUb9q_dH8DqHCIRjWG_jH5skGsCYg9bWNODkpGd';
+    });
+
+    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+    // Close on click outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    saveBtn.addEventListener('click', () => {
+        const url = input.value.trim();
+        if (url && !url.startsWith('https://discord')) {
+            alert(t('alert_invalid_url'));
+            return;
+        }
+        discordWebhookUrl = url;
+        localStorage.setItem('lordnine_discord_webhook', url);
+        modal.classList.add('hidden');
+        alert(t('alert_saved'));
+    });
+
+    testBtn.addEventListener('click', async () => {
+        const url = input.value.trim();
+        if (!url) {
+            alert(t('alert_test_empty'));
+            return;
+        }
+
+        testBtn.textContent = t('alert_sending');
+        testBtn.disabled = true;
+
+        const success = await sendDiscordMessage(url, t('discord_test_msg'));
+
+        testBtn.textContent = t('test_btn');
+        testBtn.disabled = false;
+
+        if (success) {
+            alert(t('alert_test_success'));
+        } else {
+            alert(t('alert_test_fail'));
+        }
+    });
+}
+
+// Notification Logic
+async function sendDiscordMessage(webhookUrl, content) {
+    if (!webhookUrl) return false;
+
+    try {
+        const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ content: content }),
+        });
+
+        if (response.ok) return true;
+        console.error('Discord Webhook Error:', response.status, response.statusText);
+        return false;
+    } catch (error) {
+        console.error('Discord Webhook Exception:', error);
+        return false;
+    }
+}
+
+function checkNotifications(boss, diff) {
+    if (!discordWebhookUrl) return;
+
+    // We use a unique key for each boss spawn event to prevent duplicate alerts
+    // Key format: alert_{BossName}_{SpawnTime}_{Type}
+    const spawnTimeStr = boss.spawnDate.getTime();
+    const storageKeyBase = `alert_${boss.nameTh}_${spawnTimeStr}`;
+
+    const minutesLeft = diff / (1000 * 60);
+    const name = currentLang === 'th' ? boss.nameTh : (boss.nameEn || boss.nameTh);
+    const time = formatTimeDis(boss.spawnDate);
+
+    // 10 Minute Warning
+    if (minutesLeft > 0 && minutesLeft <= 10) {
+        const key10m = `${storageKeyBase}_10m`;
+        if (!localStorage.getItem(key10m)) {
+            const msg = t('discord_alert_10m')
+                .replace('{boss}', name)
+                .replace('{level}', boss.level)
+                .replace('{time}', time);
+            sendDiscordMessage(discordWebhookUrl, msg);
+            localStorage.setItem(key10m, 'true');
+            // Cleanup old keys occasionally? For now, let's just leave them, localStorage is large enough for text keys.
+            // Or remove old keys for this boss?
+            cleanupOldAlerts(boss.nameTh);
+        }
+    }
+
+    // 5 Minute Warning
+    if (minutesLeft > 0 && minutesLeft <= 5) {
+        const key5m = `${storageKeyBase}_5m`;
+        if (!localStorage.getItem(key5m)) {
+            const msg = t('discord_alert_5m')
+                .replace('{boss}', name)
+                .replace('{level}', boss.level)
+                .replace('{time}', time);
+            sendDiscordMessage(discordWebhookUrl, msg);
+            localStorage.setItem(key5m, 'true');
+            // Cleanup old keys occasionally? For now, let's just leave them, localStorage is large enough for text keys.
+            // Or remove old keys for this boss?
+            cleanupOldAlerts(boss.nameTh);
+        }
+    }
+
+    // 1 Minute Warning
+    if (minutesLeft > 0 && minutesLeft <= 1) {
+        const key1m = `${storageKeyBase}_1m`;
+        if (!localStorage.getItem(key1m)) {
+            const msg = t('discord_alert_1m')
+                .replace('{boss}', name)
+                .replace('{level}', boss.level)
+                .replace('{time}', time);
+            sendDiscordMessage(discordWebhookUrl, msg);
+            localStorage.setItem(key1m, 'true');
+        }
+    }
+}
+
+function cleanupOldAlerts(bossName) {
+    // Simple cleanup: loops through localStorage and removes keys for this boss that are very old?
+    // This might be heavy. Let's skip complex cleanup for now.
+    // Standard localStorage limit is 5MB, keys are tiny. usage will be fine for years.
+}
+
+
 async function fetchBossData() {
+    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1UjWeQHirs_nP0IuJLXIaUKII86D504ZTTE3s8STm5VY/export?format=csv&gid=363181392';
+
     const loadingEl = document.getElementById('loading');
     const errorEl = document.getElementById('error-message');
     const gridEl = document.getElementById('boss-grid');
@@ -32,6 +363,18 @@ async function fetchBossData() {
         console.error('Error fetching data:', error);
         loadingEl.classList.add('hidden');
         errorEl.classList.remove('hidden');
+
+        // Show detailed error
+        const p = errorEl.querySelector('p');
+        p.innerHTML = `${t('error')}<br><br>
+                       <span style="font-size: 0.8em; color: #ff6b6b">${t('error_detail')}${error.message}</span>`;
+
+        // Hint for file:// protocol
+        if (window.location.protocol === 'file:') {
+            p.innerHTML += `<br><br><span style="font-size: 0.8em; color: #ffd700">
+                ${t('error_file')}
+            </span>`;
+        }
     }
 }
 
@@ -103,9 +446,22 @@ function parseDateString(dateStr) {
     const match = cleanStr.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,]*\s+(\d{1,2}):(\d{1,2})/);
 
     if (match) {
-        const [_, day, month, year, hour, minute] = match;
-        // Month is 0-indexed in JS Date
-        return new Date(year, month - 1, day, hour, minute);
+        // Parse components to integers
+        const day = parseInt(match[1], 10);
+        const month = parseInt(match[2], 10);
+        const year = parseInt(match[3], 10);
+        const hour = parseInt(match[4], 10);
+        const minute = parseInt(match[5], 10);
+
+        // Calculate UTC timestamp treating input as UTC+0 first
+        const utcMs = Date.UTC(year, month - 1, day, hour, minute);
+
+        // Adjust for Thailand Time (UTC+7)
+        // We subtract 7 hours from the UTC timestamp to shift it
+        // 10:00 Input (UTC+7) -> 03:00 UTC Real
+        const THAI_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+        return new Date(utcMs - THAI_OFFSET_MS);
     }
     return null;
 }
@@ -238,6 +594,12 @@ function createBossCardElement(boss, isFeatured) {
     div.classList.add('boss-card'); // Add base class
     div.dataset.bossName = boss.nameTh;
 
+    // Check Timezone for display
+    const userOffset = new Date().getTimezoneOffset();
+    const thaiOffset = -420; // UTC+7 is -420 minutes
+    const isThaiTime = userOffset === thaiOffset;
+    const timeLabel = isThaiTime ? '' : t('local_time');
+
     // Initial content structure
     div.innerHTML = `
         <div class="boss-header">
@@ -250,7 +612,7 @@ function createBossCardElement(boss, isFeatured) {
         <div class="boss-timer-container">
             <span class="timer-label"></span>
             <div class="countdown"></div>
-            <span class="spawn-time">เวลาเกิด: ${formatTime(boss.spawnDate)}</span>
+            <span class="spawn-time">${t('spawn_time')}: ${formatTime(boss.spawnDate)}${timeLabel}</span>
         </div>
     `;
 
@@ -264,6 +626,11 @@ function updateBossCardElement(card, boss, now, isFeatured) {
     const isPast = diff <= 0;
     const isUrgent = diff > 0 && diff < 15 * 60 * 1000;
 
+    // Check for notifications
+    if (diff > 0) {
+        checkNotifications(boss, diff);
+    }
+
     // Update classes
     card.classList.toggle('past', isPast);
     card.classList.toggle('featured', isFeatured);
@@ -271,7 +638,7 @@ function updateBossCardElement(card, boss, now, isFeatured) {
     const label = card.querySelector('.timer-label');
     const countdown = card.querySelector('.countdown');
 
-    label.textContent = isPast ? 'สถานะ' : 'จะเกิดในอีก';
+    label.textContent = isPast ? t('status_past') : t('status_future');
     countdown.classList.toggle('urgent', isUrgent);
 
     let timeDisplay = '';
@@ -280,7 +647,7 @@ function updateBossCardElement(card, boss, now, isFeatured) {
         const passedMs = Math.abs(diff);
         const hours = Math.floor(passedMs / (1000 * 60 * 60));
         const mins = Math.floor((passedMs % (1000 * 60 * 60)) / (1000 * 60));
-        timeDisplay = `เกิดแล้ว ${hours > 0 ? hours + ' ชม. ' : ''}${mins} นาที`;
+        timeDisplay = `${t('spawned')} ${hours > 0 ? hours + ' ' + t('hours') + ' ' : ''}${mins} ${t('minutes')}`;
     } else {
         const hours = Math.floor(diff / (1000 * 60 * 60));
         const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -303,4 +670,11 @@ function formatTime(date) {
     const month = pad(date.getMonth() + 1);
     const year = date.getFullYear();
     return `${day}/${month}/${year} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function formatTimeDis(date) {
+    const day = pad(date.getDate());
+    const month = pad(date.getMonth() + 1);
+    const year = date.getFullYear();
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }

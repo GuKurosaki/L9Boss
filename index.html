@@ -1,36 +1,62 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lordnine Boss Timers</title>
-    
+
     <!-- SEO -->
-    <meta name="description" content="รายชื่อบอสและเวลาเกิดล่าสุดสำหรับเกม Lordnine ค้นหาและติดตามเวลาบอสได้อย่างแม่นยำ">
-    
+    <meta name="description"
+        content="รายชื่อบอสและเวลาเกิดล่าสุดสำหรับเกม Lordnine ค้นหาและติดตามเวลาบอสได้อย่างแม่นยำ">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Sarabun:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="app-container">
         <header class="main-header">
-            <h1>Lordnine Boss Timer</h1>
-            <p class="subtitle">เช็คเวลาเกิดบอสแบบเรียลไทม์</p>
+            <div class="header-content">
+                <div class="title-group">
+                    <h1 data-i18n="title">Lordnine Boss Timer</h1>
+                    <p class="subtitle" data-i18n="subtitle">เช็คเวลาเกิดบอสแบบเรียลไทม์</p>
+                </div>
+                <div class="controls-group">
+                    <select id="lang-select" class="lang-select" aria-label="Language">
+                        <option value="th">🇹🇭 TH</option>
+                        <option value="en">🇺🇸 EN</option>
+                        <option value="ph">🇵🇭 PH</option>
+                        <option value="id">🇮🇩 ID</option>
+                    </select>
+                    <button id="open-settings" class="icon-btn" aria-label="Settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.74v-.47a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+                            </path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </header>
 
         <main>
             <div id="loading" class="loading-container">
                 <div class="spinner"></div>
-                <p>กำลังโหลดข้อมูล...</p>
+                <p data-i18n="loading">กำลังโหลดข้อมูล...</p>
             </div>
-            
+
             <div id="error-message" class="error-container hidden">
-                <p>ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้ง</p>
+                <p data-i18n="error">ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้ง</p>
             </div>
 
             <div id="boss-grid" class="boss-grid">
@@ -39,10 +65,34 @@
         </main>
 
         <footer class="main-footer">
-            <p>ข้อมูลจาก <a href="https://docs.google.com/spreadsheets/d/1UjWeQHirs_nP0IuJLXIaUKII86D504ZTTE3s8STm5VY/edit?gid=363181392#gid=363181392" target="_blank">Google Sheets Community</a></p>
+            <p><span data-i18n="footer_credit">ข้อมูลจาก</span> <a
+                    href="https://docs.google.com/spreadsheets/d/1UjWeQHirs_nP0IuJLXIaUKII86D504ZTTE3s8STm5VY/edit?gid=363181392#gid=363181392"
+                    target="_blank">Google Sheets Community</a></p>
         </footer>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="settings_title">ตั้งค่าการแจ้งเตือน</h2>
+                    <button id="close-settings" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p data-i18n="settings_desc">แจ้งเตือนเมื่อบอสเหลือเวลา 10, 5 นาที และ 1 นาที</p>
+                    <div class="input-group">
+                        <label for="discord-webhook">Discord Webhook URL</label>
+                        <input type="text" id="discord-webhook" placeholder="https://discord.com/api/webhooks/...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="test-webhook" class="btn secondary" data-i18n="test_btn">ทดสอบ</button>
+                    <button id="save-settings" class="btn primary" data-i18n="save_btn">บันทึก</button>
+                </div>
+            </div>
+        </div>
     </div>
-    
+
     <script src="script.js"></script>
 </body>
+
 </html>
